@@ -1,0 +1,34 @@
+@"
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+secrets.toml
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+
+# Local source repository
+vtaircrafts_source/
+
+# Local database backups
+*.dump
+*.backup
+*.sql.bak
+"@ | Set-Content .gitignore
+# Exclude local development folders and old app
+AEROSUPPLY-INDIA/
+app_before_redesign.py
