@@ -1,495 +1,270 @@
-
-
 # AEROSUPPLY INDIA
 ### Aviation Fleet Intelligence & Maintenance Analytics
 
-AEROSUPPLY INDIA is an aviation analytics and data-engineering project that brings together aircraft fleet data and public maintenance organisation register information to explore India's aviation fleet structure, the geographic distribution of listed maintenance organisations, and the visibility of aircraft-specific maintenance approval evidence.
-
-The project combines data ingestion, cleaning, relational data modelling, analytical queries, geospatial visualisation and an interactive Streamlit dashboard. Its objective is to turn fragmented aviation records into a structured and traceable analytical workspace.
-
-> **Important:** A maintenance organisation appearing in a public approval register does not, by itself, prove that it is approved to maintain a particular aircraft type or family. The current project database contains no verified aircraft-specific capability evidence. This is an evidence-availability gap, not proof that Indian MROs lack those capabilities.
-
----
-
-## Table of Contents
-
-1. Project Overview
-2. Problem Statement
-3. Project Objectives
-4. Dashboard Walkthrough
-5. Key Analytical Findings
-6. Data Sources
-7. Data Preparation and Methodology
-8. System Architecture
-9. Technology Stack
-10. Repository Structure
-11. Database and Data Model
-12. Installation and Setup
-13. Configuration
-14. Running the Application
-15. Data Limitations
-16. Future Enhancements
-17. Project Status
-18. Author
+An end-to-end aviation analytics project exploring India's aircraft fleet, DGCA-listed maintenance organisation landscape, geographic distribution, approval-register changes, and aircraft-specific MRO capability evidence.
 
 ---
 
 ## 1. Project Overview
 
-| Attribute | Details |
-|---|---|
-| Project | AEROSUPPLY INDIA |
-| Domain | Aviation Analytics |
-| Focus | Fleet Intelligence and MRO Ecosystem Analysis |
-| Geography | India |
-| Fleet Snapshot | 31 October 2026 |
-| Total Aircraft Records | 1,302 |
-| Scheduled Fleet | 831 |
-| Historical MRO Register | 149 entries (2024 snapshot) |
-| 2026 DGCA Register | 161 listed entries |
-| Dashboard | Streamlit |
-| Database | PostgreSQL |
+AEROSUPPLY INDIA is an aviation intelligence and analytics platform developed to bring structure and visibility to publicly available Indian aviation fleet and maintenance organisation data.
 
-### Dashboard Navigation
+The project combines aircraft fleet analysis with maintenance organisation register analysis to explore an important industry question:
 
-The application is divided into analytical modules to explore different aspects of India's aviation ecosystem.
+**How can we understand India's aircraft fleet and its maintenance ecosystem using structured, traceable data?**
 
-![Dashboard Navigation](docs/Aero1.png)
+The platform provides interactive dashboards covering fleet composition, operator concentration, MRO geographic distribution, register changes, data quality, and capability-evidence tracking.
+
+> A listing in an approval register does not, by itself, establish aircraft-specific maintenance capability.
 
 ---
 
-## 2. Problem Statement
+## 2. Project Objectives
 
-India's aviation ecosystem includes a growing and varied aircraft fleet alongside a network of maintenance, repair and overhaul (MRO) organisations.
-
-Understanding the relationship between fleet composition and the maintenance ecosystem requires more than a list of aircraft or a list of approved organisations.
-
-Some important questions motivate this project:
-
-- What does the scheduled aircraft fleet look like by family, manufacturer and operator?
-- How concentrated is the scheduled fleet across aircraft families and operators?
-- Where are listed maintenance organisations geographically distributed?
-- How have public CAR-145 register snapshots changed between 2024 and 2026?
-- Is there structured, verifiable evidence connecting aircraft families to approved Indian maintenance providers?
-
-AEROSUPPLY INDIA explores these questions through data integration, analysis and visualisation.
-
-The project does not claim to determine actual maintenance capacity, provider availability or aircraft-specific capability where the source data does not establish those facts.
+- Analyse India's scheduled and non-scheduled aircraft fleet.
+- Understand aircraft-family and manufacturer concentration.
+- Examine the distribution of aircraft across listed operators.
+- Analyse the geographic distribution of DGCA-listed CAR-145 organisations.
+- Compare historical and current approval-register snapshots.
+- Identify data-quality issues and unresolved records.
+- Build a structured framework for tracking verified aircraft-specific MRO capability evidence.
+- Present findings through an interactive aviation analytics dashboard.
 
 ---
 
-## 3. Project Objectives
+## 3. Key Findings
 
-- Build a structured dataset using aircraft and public MRO-register sources.
-- Clean and standardise aircraft, operator, organisation, region and state fields.
-- Analyse scheduled fleet composition by aircraft family, manufacturer and operator.
-- Examine the geographic distribution of listed MRO organisations.
-- Compare historical and recent public register snapshots.
-- Identify and retain uncertain organisation matches for manual review.
-- Track the availability and verification status of aircraft-specific capability evidence.
-- Present findings through an interactive analytics dashboard.
-- Make data limitations visible to support responsible interpretation.
+### Aircraft Fleet Intelligence
+
+| Metric | Finding |
+|---|---:|
+| Total aircraft records | 1,302 |
+| Scheduled aircraft | 831 |
+| Non-scheduled aircraft | 471 |
+| Airbus A320 family | 514 |
+| A320 family share of scheduled fleet | 61.85% |
+| Top two aircraft families' combined share | 79.06% |
+| IndiGo scheduled aircraft | 406 |
+| Top three operators' combined share | 83.75% |
+
+### MRO Ecosystem Intelligence
+
+| Metric | Finding |
+|---|---:|
+| Historical 2024 MRO register entries | 149 |
+| Current 2026 DGCA register entries | 161 |
+| Historical records passing basic checks | 138 |
+| Historical records with missing PIN codes | 11 |
+| Verified aircraft-specific capability records captured | 0 |
+
+**Important interpretation:** Zero verified capability records in the project's current database represents an evidence gap, not proof that Indian MRO organisations lack the relevant capabilities.
+
+### Register Comparison
+
+The 2024 and 2026 register snapshots were compared using organisation-name matching and review categories.
+
+| Comparison category | Records |
+|---|---:|
+| Exact continuing matches | 78 |
+| Probable continuing matches – verify | 2 |
+| Potentially new in 2026 – verify | 81 |
+| Potentially absent in 2026 – verify | 69 |
+| Total comparison records | 230 |
+
+Potentially new and potentially absent records are candidates for manual verification, not confirmed additions or removals.
 
 ---
 
 ## 4. Dashboard Walkthrough
 
-### 4.1 Executive Overview
+The platform is organised into interactive modules for fleet intelligence, MRO ecosystem analysis, geographic intelligence, capability evidence, register comparison, and data governance.
 
-The executive overview provides a consolidated snapshot of the aircraft dataset, scheduled fleet, MRO organisation records, approval-register records and captured capability evidence.
+### 4.1 Application Navigation
+
+The dashboard provides dedicated navigation for each analytical module.
+
+![Application Navigation](docs/Aero1.png)
+
+### 4.2 Executive Overview
+
+A consolidated snapshot of aircraft records, scheduled fleet, MRO organisations, approval records, and captured capability evidence.
 
 ![Executive Overview](docs/Aero2.png)
 
-### 4.2 Live Geographic View
+### 4.3 Live Geographic View
 
-The geographic view presents approximate state-centre locations derived from the organisation dataset.
+An overview of the recorded MRO organisation network using approximate state-centre reference locations.
 
-Marker size represents the number of recorded organisations associated with a location. These are approximate visual reference points, not verified organisation premises.
+Marker size represents the number of recorded organisations. These locations are not verified organisation premises.
 
 ![Live Geographic View](docs/Aero3.png)
 
-### 4.3 Fleet Composition
+### 4.4 Fleet Composition
 
-This section separates scheduled and non-scheduled aircraft and compares the scheduled fleet by manufacturer.
+A comparison of scheduled and non-scheduled aircraft, together with the scheduled fleet's manufacturer distribution.
 
 ![Fleet Composition](docs/Aero4.png)
 
-### 4.4 MRO Geographic Distribution
-
-This module summarises the historical organisation list by DGCA region.
-
-![MRO Geographic Distribution](docs/Aero5.png)
-
 ### 4.5 Fleet Intelligence
 
-The fleet analytics module provides a filterable view of aircraft records and summarises the selected fleet category.
+An interactive fleet analysis module with aircraft category selection and summary metrics.
 
-![Fleet Intelligence](docs/Aero6.png)
+![Fleet Intelligence](docs/Aero5.png)
 
-### 4.6 Aircraft Family and Manufacturer Analysis
+### 4.6 Aircraft Family and Manufacturer Mix
 
-Aircraft-family counts and manufacturer share help identify the structure and concentration of the scheduled fleet.
+Explores aircraft-family distribution and manufacturer concentration across the scheduled fleet.
 
-![Family and Manufacturer Mix](docs/Aero7.png)
+![Aircraft Family and Manufacturer Mix](docs/Aero6.png)
 
 ### 4.7 Operator Concentration
 
-The operator view compares scheduled aircraft counts by listed operator.
+Examines the distribution of scheduled aircraft across listed operators.
 
-The operator field should not be interpreted as a statement of aircraft ownership, leasing arrangements or maintenance responsibility.
-
-![Operator Concentration](docs/Aero8.png)
+![Operator Concentration](docs/Aero7.png)
 
 ### 4.8 MRO Ecosystem Intelligence
 
-This module presents the historical organisation list, state assignment status and regional distribution.
+Provides an overview of the historical maintenance organisation dataset, regional distribution, and recorded state information.
 
-State-level assignments are derived from available location information and should be treated as reviewable classifications where not independently verified.
+![MRO Ecosystem Intelligence](docs/Aero8.png)
 
-![MRO Ecosystem Intelligence](docs/Aero9.png)
+### 4.9 MRO Geographic Intelligence
 
-### 4.9 Geospatial Intelligence
+Allows users to explore the recorded geographic distribution using DGCA region and state filters.
 
-The geospatial module supports exploration by DGCA region and recorded state, with organisation counts and an approximate geographic network view.
+![MRO Geographic Intelligence](docs/Aero9.png)
 
-![Geospatial Intelligence Filters](docs/Aero10.png)
+### 4.10 India MRO Geographic Network
 
-![India MRO Geographic Network](docs/Aero11.png)
+Visualises the approximate geographic distribution of recorded maintenance organisations across India.
 
-![Recorded Organisation Distribution](docs/Aero12.png)
+![India MRO Geographic Network](docs/Aero10.png)
 
-### 4.10 Fleet-to-MRO Capability Dependency Intelligence
+### 4.11 MRO Distribution Analysis
 
-This module is designed to compare the scheduled fleet with verified aircraft-specific maintenance approval evidence.
+Presents state-level organisation counts and the distribution of organisations across DGCA regions.
 
-At the current stage, no verified Indian DGCA aircraft-specific capability records have been captured in the database.
+![MRO Distribution Analysis](docs/Aero11.png)
 
-This result must be interpreted as an evidence gap. It does not establish that no MRO provider has the relevant capability.
+### 4.12 Fleet-to-MRO Capability Dependency Intelligence
 
-![Capability Intelligence](docs/Aero13.png)
+Introduces an analytical framework for examining scheduled aircraft families against verified Indian DGCA aircraft-specific maintenance approval evidence.
 
-The family-level view makes the current evidence status visible alongside scheduled aircraft counts.
+![Fleet-to-MRO Capability Dependency Intelligence](docs/Aero12.png)
 
-![Scheduled Fleet by Family and Verified Providers](docs/Aero14.png)
+### 4.13 Fleet-to-MRO Evidence View
 
-### 4.11 DGCA Register Intelligence
+Displays scheduled aircraft families alongside the number of captured verified providers. The current evidence dataset contains no verified provider records.
 
-The register comparison module compares the 2024 and 2026 source snapshots.
+![Fleet-to-MRO Evidence View](docs/Aero13.png)
 
-Potentially new, potentially absent and probable matches are retained as review categories rather than treated as confirmed regulatory changes.
+### 4.14 DGCA Register Intelligence
 
-![DGCA Register Comparison](docs/Aero15.png)
+Compares the historical 2024 and 2026 CAR-145 register snapshots, separating exact matches from records requiring further verification.
 
-### 4.12 Data Quality and Evidence Gaps
+![DGCA Register Intelligence](docs/Aero14.png)
 
-The data-quality module highlights missing location fields and the current status of capability evidence.
+### 4.15 Data Quality and Evidence Gaps
 
-![Data Quality and Evidence Gaps](docs/Aero16.png)
+Highlights missing information, unresolved state assignments, and the absence of captured verified capability evidence.
 
----
+![Data Quality and Evidence Gaps](docs/Aero15.png)
 
-## 5. Key Analytical Findings
+### 4.16 Additional Dashboard View
 
-The following figures describe the source snapshots analysed by the project. They are dataset-level findings, not estimates of market share, maintenance demand or operational capacity.
-
-### 5.1 Fleet Dataset
-
-- **1,302** aircraft records analysed.
-- **831** records in the scheduled fleet baseline.
-- **471** records classified as non-scheduled.
-- Fleet baseline uses the 31 October 2026 snapshot.
-
-### 5.2 Scheduled Fleet Composition
-
-| Aircraft Family | Aircraft | Share |
-|---|---:|---:|
-| Airbus A320 Family | 514 | 61.85% |
-| Boeing 737 Family | 143 | 17.21% |
-| ATR | 70 | 8.42% |
-| Boeing 787 Family | 36 | 4.33% |
-| Dash 8 Family | 23 | 2.77% |
-| Boeing 777 Family | 19 | 2.29% |
-| Embraer | 9 | 1.08% |
-| Boeing (other) | 6 | 0.72% |
-| Airbus (other) | 6 | 0.72% |
-| Cessna | 3 | 0.36% |
-| De Havilland Canada | 1 | 0.12% |
-| Dornier / HAL | 1 | 0.12% |
-| **Total** | **831** | **100%** |
-
-The Airbus A320 and Boeing 737 families together account for **79.06%** of the scheduled fleet in this dataset.
-
-### 5.3 Manufacturer Distribution
-
-| Manufacturer | Aircraft | Share |
-|---|---:|---:|
-| Airbus | 520 | 62.58% |
-| Boeing | 204 | 24.55% |
-| ATR | 70 | 8.42% |
-| De Havilland Canada | 24 | 2.89% |
-| Embraer | 9 | 1.08% |
-| Cessna | 3 | 0.36% |
-| Dornier / HAL | 1 | 0.12% |
-
-Airbus and Boeing together account for **87.13%** of the scheduled fleet records.
-
-### 5.4 Operator Distribution
-
-| Listed Operator | Aircraft | Share |
-|---|---:|---:|
-| IndiGo | 406 | 48.86% |
-| Air India | 180 | 21.66% |
-| Air India Express | 110 | 13.24% |
-| Akasa Air | 43 | 5.17% |
-| SpiceJet | 42 | 5.05% |
-| Alliance Air | 21 | 2.53% |
-| Star Air | 9 | 1.08% |
-| Blue Dart Aviation | 8 | 0.96% |
-| Fly91 | 6 | 0.72% |
-| IndiaOne Air | 3 | 0.36% |
-| Quikjet Cargo | 2 | 0.24% |
-| Skyhop Aviation | 1 | 0.12% |
-
-The three largest listed operators account for **83.75%** of the scheduled fleet records.
-
-### 5.5 Fleet Age Data Availability
-
-Manufacturing-year information is available for 655 of the 831 scheduled aircraft records.
-
-| Manufacturing Age | Aircraft |
-|---|---:|
-| 0–5 years | 410 |
-| 6–10 years | 140 |
-| 11–15 years | 54 |
-| 16–20 years | 37 |
-| Over 20 years | 14 |
-| Unknown | 176 |
-
-The 0–10-year group represents **550 aircraft**, or **66.19%** of the full scheduled fleet and **83.97%** of records with known manufacturing year.
-
-Manufacturing year is not the same as delivery date or date of entry into service.
-
-### 5.6 MRO Register and Geographic Analysis
-
-- Historical 2024 source register: **149** organisation entries.
-- **138** records passed the project's basic state-assignment checks.
-- **11** records remained unresolved.
-- The 2026 DGCA source snapshot contains **161** listed organisation entries.
-
-The 2024 regional distribution:
-
-| DGCA Region | Organisations |
-|---|---:|
-| Northern Region | 59 |
-| Western Region | 49 |
-| Eastern Region | 15 |
-| Bangalore Region | 12 |
-| Southern Region | 8 |
-| Hyderabad Region | 6 |
-| **Total** | **149** |
-
-Northern and Western regions together account for approximately **72.5%** of the historical entries.
-
-### 5.7 2024–2026 Register Comparison
-
-The reviewed comparison contains 230 comparison records.
-
-| Review Category | Records |
-|---|---:|
-| Exact continuing matches | 78 |
-| Probable continuing matches — verify | 2 |
-| Potentially new in 2026 — verify | 81 |
-| Potentially absent in 2026 — verify | 69 |
-
-The last two categories are candidate differences, not confirmed additions or removals. Organisation-name changes, formatting differences and source extraction variations require manual review.
-
-### 5.8 Aircraft-Specific Capability Evidence
-
-The current database contains **zero verified Indian DGCA aircraft-specific capability records**.
-
-The project therefore does not calculate verified provider coverage or claim that a particular aircraft family has sufficient or insufficient MRO capacity.
+![Additional Dashboard View](docs/Aero16.png)
 
 ---
 
-## 6. Data Sources
+## 5. Data Sources
 
-### Aircraft Fleet Data
+The project uses publicly available aviation data and regulatory register information.
 
-- Source repository: [vtaircrafts](https://github.com/Nik-code/vtaircrafts)
-- Source file: `data/latest/aircraft.csv`
-- Snapshot date used: **31 October 2026**
-- Records analysed: **1,302**
+### Aircraft Fleet Dataset
 
-The dataset is used for fleet classification and descriptive analysis. Its classifications and fields are subject to the source repository's definitions and update process.
+- Source repository: [VT Aircrafts](https://github.com/Nik-code/vtaircrafts)
+- Dataset: `aircraft.csv`
+- Snapshot used: 31 October 2026
+- Records analysed: 1,302
 
-### Historical MRO Register
+### DGCA Maintenance Organisation Register
 
-The historical organisation list was extracted from the annexure to **Lok Sabha Unstarred Question No. 634**, answered on **6 February 2025**, with the annexure list stated as of **10 August 2024**.
+- Historical source: Lok Sabha Unstarred Question No. 634, answered 6 February 2025.
+- Historical register reference date: 10 August 2024.
+- Current source: DGCA CAR-145 organisation register dated 2 October 2026.
 
-- Extracted entries: 149
-- Basic checks passed: 138
-- Missing PIN codes: 11
-
-### 2026 DGCA Register
-
-The project also uses a DGCA CAR-145 organisation-register snapshot dated **2 October 2026**.
-
-- Extracted listed entries: 161
-- Repeated entries are not automatically treated as separate organisations or silently deduplicated.
-- Source entries are retained for review where identity is uncertain.
-
-Always consult the original source documents for authoritative and current regulatory information. This project is an analytical representation of captured snapshots, not a substitute for DGCA records.
+The two register snapshots are treated as separate source versions and are compared with manual-review categories.
 
 ---
 
-## 7. Data Preparation and Methodology
+## 6. Technology Stack
 
-The project workflow includes the following stages:
-
-1. **Source acquisition** — collect the aircraft dataset and public MRO-register snapshots.
-2. **Extraction** — extract organisation and register fields from source documents.
-3. **Standardisation** — normalise names, categories, operator labels and geographic fields where appropriate.
-4. **Validation** — check record counts, duplicate identifiers, missing fields and basic data consistency.
-5. **Geographic classification** — assign candidate states using available address and PIN-code information; retain unresolved records for review.
-6. **Register comparison** — compare organisation names across snapshots and separate exact matches from probable or uncertain matches.
-7. **Evidence tracking** — distinguish an organisation's presence in a register from verified aircraft-specific approval evidence.
-8. **Storage and analysis** — load structured data into PostgreSQL and use Python/SQL for analysis.
-9. **Visualisation** — present analytical summaries and filters through Streamlit and Plotly.
-
-### Register Comparison Rule
-
-Name similarity is useful for identifying possible matches, but it is not sufficient to confirm that two entries represent the same legal organisation.
-
-Potential matches and differences remain flagged for manual verification.
-
-### Capability Evidence Rule
-
-Only records satisfying the project's verification criteria should contribute to domestic capability analysis.
-
-Relevant criteria include:
-
-- Approval authority: DGCA
-- Approval country: India
-- Verification status: Verified
-- A documented aircraft-specific capability association
-
-An organisation's appearance in a CAR-145 register alone does not satisfy the aircraft-specific capability requirement.
-
----
-
-## 8. System Architecture
-
-The application follows this high-level workflow:
-
-```text
-Public Aviation Data Sources
-            |
-            v
-Data Extraction and Ingestion
-            |
-            v
-Cleaning, Standardisation and Validation
-            |
-            v
-Structured PostgreSQL Database
-            |
-            v
-Python and SQL Analytical Layer
-            |
-            v
-Streamlit Application
-            |
-            v
-Interactive Plotly Charts, Tables and Maps
-```
-
-The architecture separates source data, processed analytical records, database storage and dashboard presentation.
-
-This supports traceability and makes it easier to improve the dataset without mixing raw source material with dashboard logic.
-
----
-
-## 9. Technology Stack
-
-| Layer | Tools |
+| Area | Technologies |
 |---|---|
 | Programming | Python |
-| Data Processing | Pandas, NumPy |
+| Data processing | Pandas, NumPy |
 | Database | PostgreSQL |
-| Database Connectivity | SQLAlchemy, Psycopg |
+| Database integration | SQLAlchemy, Psycopg |
 | Dashboard | Streamlit |
 | Visualisation | Plotly |
-| Configuration | python-dotenv |
+| Configuration | Python-dotenv |
 | Development | VS Code, Jupyter Notebook |
-| Version Control | Git and GitHub |
+| Version control | Git, GitHub |
 
 ---
 
-## 10. Repository Structure
+## 7. Project Structure
 
 ```text
 AEROSUPPLY-INDIA/
 │
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-│
 ├── data/
-│   ├── raw/
-│   └── processed/
+│   └── raw/
 │
 ├── docs/
 │   ├── Aero1.png
 │   ├── Aero2.png
 │   ├── Aero3.png
-│   ├── ...
+│   ├── Aero4.png
+│   ├── Aero5.png
+│   ├── Aero6.png
+│   ├── Aero7.png
+│   ├── Aero8.png
+│   ├── Aero9.png
+│   ├── Aero10.png
+│   ├── Aero11.png
+│   ├── Aero12.png
+│   ├── Aero13.png
+│   ├── Aero14.png
+│   ├── Aero15.png
 │   └── Aero16.png
 │
 ├── notebooks/
 │
-└── src/
-    ├── data preparation scripts
-    ├── database connection utilities
-    ├── analytical processing scripts
-    └── supporting project modules
+├── reports/
+│
+├── sql/
+│
+├── src/
+│
+├── requirements.txt
+├── app.py
+└── README.md
 ```
 
-Raw source files and local credentials should not be committed to the public repository unless their licences and sensitivity have been checked.
-
-The `.env` file and virtual environment should remain excluded through `.gitignore`.
+*The tree above highlights the main project folders and dashboard screenshots. Keep any additional existing source files and folders in your repository.*
 
 ---
 
-## 11. Database and Data Model
-
-PostgreSQL is used as the structured storage layer for the project.
-
-The database supports:
-
-- Aircraft fleet records.
-- Aircraft family and manufacturer classification.
-- Operator-level fleet analysis.
-- MRO organisation records.
-- Geographic classification and review status.
-- Historical and current register comparison.
-- Approval-register information.
-- Aircraft-specific capability evidence and verification status.
-
-The project distinguishes between organisation records, approval records and verified capability evidence so that a public register entry is not incorrectly interpreted as proof of aircraft-specific maintenance capability.
-
----
-
-## 12. Installation and Setup
+## 8. Installation and Setup
 
 ### Prerequisites
-
-Install the following before running the application:
 
 - Python 3.10 or later
 - PostgreSQL
 - Git
-- Visual Studio Code or another code editor
+- Visual Studio Code (recommended)
 
 ### Step 1: Clone the Repository
 
@@ -500,169 +275,110 @@ cd AEROSUPPLY-INDIA
 
 ### Step 2: Create a Virtual Environment
 
-**Windows PowerShell**
-
-```powershell
+```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 ```
 
-**macOS / Linux**
+Activate it on Windows:
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
+```powershell
+.venv\Scripts\Activate
 ```
 
 ### Step 3: Install Dependencies
 
 ```bash
-python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-If the dependency file is not yet present or complete, install the core packages:
+### Step 4: Configure Environment Variables
 
-```bash
-pip install pandas numpy streamlit plotly sqlalchemy "psycopg[binary]" python-dotenv
-```
+Create a `.env` file in the project root and configure your local PostgreSQL connection using the variable names expected by the database connection module.
 
-### Step 4: Create the PostgreSQL Database
+Do not commit database passwords or other credentials to GitHub.
 
-Create a local PostgreSQL database:
+### Step 5: Configure PostgreSQL
 
-```sql
-CREATE DATABASE aerosupply_db;
-```
+Create the project database and configure the required tables using the SQL scripts and database setup instructions in the repository.
 
-Use the database name and credentials configured for your own PostgreSQL installation.
-
-### Step 5: Configure Environment Variables
-
-Create a `.env` file in the project root. Use the variable names expected by the database connection module in your local version of the project.
-
-Example:
-
-```env
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=aerosupply_db
-DB_USER=your_postgres_username
-DB_PASSWORD=your_postgres_password
-```
-
-Do not commit `.env` or publish database passwords.
-
-If `src/db_connection.py` uses a single database URL instead of separate fields, configure the variable name expected by that module.
-
-### Step 6: Prepare the Data
-
-Place the required source files in the appropriate raw-data directory and run the project's data preparation scripts in the intended order.
-
-The dashboard depends on the relevant database tables and processed records being available. Cloning the repository alone does not automatically create or populate the local database.
-
----
-
-## 13. Configuration
-
-Before running the dashboard, verify:
-
-- PostgreSQL is running.
-- The database exists.
-- The configured username and password are correct.
-- The database connection module reads the expected environment variables.
-- Required tables and data have been loaded.
-- The `.env` file is not tracked by Git.
-
-Keep environment-specific settings outside the source code.
-
----
-
-## 14. Running the Application
-
-From the project root, with the virtual environment activated and database configured:
+### Step 6: Run the Dashboard
 
 ```bash
 streamlit run app.py
 ```
 
-Streamlit will display a local URL, usually:
+Open the local URL displayed in the terminal, usually:
 
 ```text
 http://localhost:8501
 ```
 
-Open the URL in a browser to explore the dashboard.
+---
 
-If the application reports a database connection error, check the PostgreSQL service, database name, credentials, environment-variable names and whether the required tables have been created and populated.
+## 9. Data Processing and Governance
+
+The project includes data validation and review steps to improve the reliability of the analytical outputs.
+
+Key considerations include:
+
+- Registration-level uniqueness checks in the aircraft dataset.
+- Missing-value checks for MRO organisation records.
+- PIN-code and state-assignment review.
+- Organisation-name normalisation for register comparison.
+- Manual verification categories for uncertain matches.
+- Separation of listed approval records from verified capability evidence.
+
+Geographic points based on state-centre coordinates are approximate reference locations. They should not be interpreted as exact MRO facility addresses.
 
 ---
 
-## 15. Data Limitations and Responsible Interpretation
+## 10. Limitations
 
-This project is an evolving research and portfolio implementation. The following limitations are important:
+The project is an evolving research and portfolio prototype.
 
-1. **Snapshot-based data:** Fleet and register figures refer to the source snapshots described above. They should not be presented as live operational counts.
-2. **Register listing is not capability proof:** A CAR-145 listing does not by itself identify every aircraft type or family an organisation is approved to maintain.
-3. **Capability evidence is incomplete:** No verified Indian DGCA aircraft-specific capability records have been captured in the current database. This prevents reliable provider-coverage or dependency conclusions.
-4. **Geographic approximations:** State-centre coordinates are used for visualisation where exact organisation coordinates are unavailable. They do not represent verified facility addresses.
-5. **State assignment:** Some state classifications are inferred from address or PIN-code information and require manual validation.
-6. **Register matching:** Similar organisation names can refer to the same organisation, different organisations or changed legal names. Probable matches and potential differences require review.
-7. **Operator field:** The listed operator is not necessarily the aircraft owner, lessor or maintenance provider.
-8. **Fleet age:** Manufacturing year is not the same as delivery date, entry-into-service date or maintenance condition.
-9. **No capacity inference:** The available data does not establish MRO slots, throughput, hangar capacity, workforce availability, maintenance cost, turnaround time or spare-parts availability.
+Current limitations include:
 
-The dashboard should be used for structured exploration and hypothesis generation, not as a source of operational, commercial or regulatory decisions without further verification.
+1. Public aircraft register data does not necessarily establish aircraft operational status in real time.
+2. Manufacturing year is not the same as delivery date or entry-into-service date.
+3. The MRO geographic analysis uses approximate state-centre locations where exact facility coordinates are unavailable.
+4. Organisation-name matching requires manual verification for uncertain cases.
+5. Public approval-register entries do not automatically provide aircraft-specific maintenance scope.
+6. No verified aircraft-specific capability evidence has yet been captured in the current database.
+7. The analysis does not claim to measure actual MRO capacity, maintenance slots, aircraft downtime, or maintenance costs.
 
 ---
 
-## 16. Future Enhancements
+## 11. Future Scope
 
-Planned areas for further development include:
+Planned improvements include:
 
-- Collect and validate aircraft-specific capability evidence from authoritative approval documentation.
-- Add source-document references and verification dates to capability records.
-- Improve organisation identity resolution across register snapshots.
-- Validate state and facility locations against authoritative address information.
-- Expand aircraft-family and approval-scope mapping.
-- Add scheduled data-refresh and change-detection workflows.
-- Improve data lineage, audit history and record-level traceability.
-- Add further analytical views when reliable data becomes available.
-- Evaluate deployment using a hosted database and secure application secrets.
-
-These enhancements depend on source availability, data permissions and the ability to verify records reliably.
+- Expanding the verified aircraft-specific capability evidence dataset.
+- Improving organisation-level identity resolution across register snapshots.
+- Adding more detailed MRO facility-level geographic information.
+- Incorporating additional validated aviation data sources.
+- Developing more comprehensive fleet-to-MRO analytical comparisons.
+- Improving data refresh and validation workflows.
+- Exploring evidence-based maintenance ecosystem decision-support indicators.
 
 ---
 
-## 17. Project Status
+## 12. Project Value
 
-**AEROSUPPLY INDIA is an evolving aviation analytics and data-engineering portfolio project.**
+AEROSUPPLY INDIA demonstrates how data engineering, database design, analytics, and interactive visualisation can be combined to investigate a real-world aviation industry problem.
 
-The current implementation includes:
-
-- Aircraft fleet analysis.
-- MRO register extraction and comparison.
-- Geographic exploration.
-- Data-quality checks.
-- PostgreSQL-backed analytical workflow.
-- Interactive Streamlit dashboard.
-
-Aircraft-specific capability evidence collection and verification remain important next steps.
-
-The project deliberately exposes this limitation instead of presenting unverified capability claims.
+Rather than presenting fleet statistics alone, the project connects aircraft fleet composition with the maintenance organisation landscape and makes the distinction between regulatory listing and verified aircraft-specific capability explicit.
 
 ---
 
-## 18. Author
-**ANU PS**
+## 13. Author
 
-**AEROSUPPLY INDIA**  
-Developed as an independent aviation analytics and data-engineering portfolio project.
+**Developed by:** Anu P S
+
+**Project:** AEROSUPPLY INDIA – Aviation Fleet Intelligence & Maintenance Analytics
 
 **GitHub Repository:**  
-[Anu05-ps/AEROSUPPLY-INDIA](https://github.com/Anu05-ps/AEROSUPPLY-INDIA)
+https://github.com/Anu05-ps/AEROSUPPLY-INDIA
 
 ---
 
-*This project is intended for educational, analytical and portfolio demonstration purposes. Always refer to the relevant official source documents and authorities for current regulatory information.*
-
+*This project is an independent aviation analytics research and portfolio initiative. It is not an official DGCA system and does not represent regulatory endorsement or certification.*
